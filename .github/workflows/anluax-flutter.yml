@@ -1,0 +1,26 @@
+name: AnLuaX Flutter APK
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'flutter_project/**'
+      - '.github/workflows/anluax-flutter.yml'
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Pub get
+        working-directory: flutter_project
+        run: flutter pub get
+      - name: Build APK
+        working-directory: flutter_project
+        run: flutter build apk --release
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AnLuaX-Flutter-APK
+          path: flutter_project/build/app/outputs/flutter-apk/app-release.apk
